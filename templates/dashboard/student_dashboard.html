@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard">
+
+    <h1>Welcome back, {{ user.username }} 👋</h1>
+
+    {% if user.level %}
+        <p class="level">📊 Level: {{ user.level }}</p>
+    {% endif %}
+
+    <p <p class="courses-count">📚 {{ enrollments.count }} Courses Enrolled</p>
+
+    <hr>
+
+    <h2>My Courses</h2>
+
+    {% for enrollment in enrollments %}
+        <div class="course-card">
+            <h3>{{ enrollment.course.title }}</h3>
+            <p>👨‍🏫 {{ enrollment.course.teacher }}</p>
+            <a href="{% url 'courses:course_detail' enrollment.course.id %}" class="btn">Continue</a>
+        </div>
+    {% empty %}
+        <p>You haven't enrolled in any courses yet.</p>
+    {% endfor %}
+
+</div>
+{% endblock %}

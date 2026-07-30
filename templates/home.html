@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="hero-section">
+    <h1>Welcome to Education by Elham</h1>
+    <p>Learn • Grow • Succeed</p>
+    <a href="{% url 'courses:course_list' %}" class="btn-explore">Explore Courses</a>
+</div>
+
+<section class="courses-section">
+    <h2>Our Courses</h2>
+    {% if courses %}
+        <div class="courses-grid">
+            {% for course in courses %}
+                <div class="course-card">
+                    <h3>{{ course.title }}</h3>
+                    <p>{{ course.description }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-courses">No courses available yet.</p>
+    {% endif %}
+</section>
+
+<section class="features">
+    <h2>Why Choose Education by Elham?</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">📚</div>
+            <h3>High Quality Courses</h3>
+            <p>Learn from organized and practical courses.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎓</div>
+            <h3>Professional Teachers</h3>
+            <p>Courses created by experienced instructors.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Start Your Career</h3>
+            <p>Gain real skills that help you in the job market.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

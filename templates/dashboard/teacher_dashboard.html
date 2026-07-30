@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        👨‍🏫 Welcome, {{ request.user.username }}
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Courses</h5>
+
+                    <h1 class="text-primary">
+                        {{ total_courses }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow border-0">
+
+                <div class="card-body text-center">
+
+                    <h5>Total Students</h5>
+
+                    <h1 class="text-success">
+                        {{ total_students }}
+                    </h1>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-4">
+
+        <h3>My Courses</h3>
+
+        <a href="{% url 'courses:add_course' %}" class="btn btn-primary">
+            + Add Course
+        </a>
+
+    </div>
+
+    <hr>
+
+    {% if courses %}
+
+        <div class="row">
+
+            {% for course in courses %}
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm">
+
+                    {% if course.image %}
+                        <img src="{{ course.image.url }}"
+                             class="card-img-top"
+                             style="height:200px;object-fit:cover;">
+                    {% endif %}
+
+                    <div class="card-body">
+
+                        <h5>{{ course.title }}</h5>
+
+                        <p>
+                            {{ course.description|truncatewords:15 }}
+                        </p>
+
+                        <h6 class="text-primary">
+                            {{ course.price }} EGP
+                        </h6>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-info">
+
+            You don't have any courses yet.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="delete-confirm-page">
+
+    <h2>⚠️ Delete Course</h2>
+
+    <p>Are you sure you want to delete <strong>"{{ course.title }}"</strong>?</p>
+    <p class="warning-text">This will also delete all its lessons and enrollments. This action cannot be undone.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete Course</button>
+        <a href="{% url 'courses:course_detail' course.id %}" class="btn-cancel">Cancel</a>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}
+{{ course.title }}
+{% endblock %}
+
+{% block content %}
+
+<div class="course-detail">
+
+    {% if course.image %}
+        <img src="{{ course.image.url }}" class="course-image">
+    {% endif %}
+
+    <h1>{{ course.title }}</h1>
+
+    <p class="teacher">
+        👨‍🏫 {{ course.teacher }}
+    </p>
+
+    <p class="price">
+        💰 {{ course.price }} $
+    </p>
+
+    <p class="description">
+        {{ course.description }}
+    </p>
+
+    {% if user.is_authenticated %}
+        <a href="{% url 'enrollments:enroll_course' course.id %}" class="btn">
+            ✅ Enroll Now
+        </a>
+    {% else %}
+        <p><a href="{% url 'accounts:login' %}">Login</a> to enroll in this course.</p>
+    {% endif %}
+
+    <hr>
+    <hr>
+
+    <h2>Lessons</h2>
+
+    {% if user == course.teacher %}
+        <a href="{% url 'courses:add_lesson' course.id %}" class="btn">
+            ➕ Add Lesson
+        </a>
+        <a href="{% url 'courses:delete_course' course.id %}" class="btn btn-danger">
+            🗑 Delete Course
+        </a>
+    {% endif %}
+
+    {% for lesson in lessons %}
+
+        <div class="lesson">
+
+            <h3>{{ lesson.title }}</h3>
+
+            <p>{{ lesson.description }}</p>
+
+            {% if lesson.video_url %}
+                <a href="{{ lesson.video_url }}" target="_blank">
+                    ▶ Watch Video
+                </a>
+            {% endif %}
+            {% if lesson.file %}
+    <br><br>
+    <a class="btn" href="{{ lesson.file.url }}">
+        📄 Download File
+    </a>
+{% endif %}
+
+        </div>
+
+    {% empty %}
+
+        <p>No lessons yet.</p>
+
+    {% endfor %}
+
+</div>
+<hr>
+
+{% if user.is_authenticated and user.role == "student" %}
+
+<h2>📋 تقييماتي</h2>
+
+{% if evaluations %}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>التاريخ</th>
+            <th>الدرس</th>
+            <th>التقييم</th>
+            <th>الواجب</th>
+            <th>ملاحظات</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for evaluation in evaluations %}
+        <tr>
+            <td>{{ evaluation.created_at|date:"d/m/Y" }}</td>
+            <td>{{ evaluation.lesson.title }}</td>
+            <td>{{ evaluation.get_rate_display }}</td>
+
+            <td>
+                {% if evaluation.homework %}
+                    ✅
+                {% else %}
+                    ❌
+                {% endif %}
+            </td>
+
+            <td>{{ evaluation.note }}</td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+{% else %}
+
+<p>لا توجد تقييمات حتى الآن.</p>
+
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
